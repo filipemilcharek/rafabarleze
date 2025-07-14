@@ -60,7 +60,7 @@ export default function LinkTree() {
       <img
         src={logo}
         alt="Rafa Barleze logo"
-        className="w-28 md:w-32 mb-8"
+        className="w-28 md:w-32 mt-8 mb-8"
       />
 
       {/* Headline */}
@@ -95,7 +95,7 @@ export default function LinkTree() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-12 text-xs text-[#454545] text-center">
+      <footer className="mt-12 mb-8 text-xs text-[#454545] text-center">
         © {new Date().getFullYear()} Rafa Barleze • Termos • Privacidade • Contato
       </footer>
     </div>
