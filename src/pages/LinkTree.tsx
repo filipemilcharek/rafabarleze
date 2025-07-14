@@ -1,5 +1,5 @@
 import logo from "@/assets/logo.png";
-import { Youtube, Facebook, Instagram } from "lucide-react";
+import { Youtube, Facebook, Instagram, Linkedin } from "lucide-react";
 import { FaTiktok } from "react-icons/fa";
 
 const links = [
@@ -41,9 +41,16 @@ const links = [
   {
     label: "TikTok",
     icon: <FaTiktok className="w-5 h-5" />,
-    href: "https://tiktok.com/@SEU_PERFIL",
+    href: "https://www.tiktok.com/@rafa.barleze",
     description:
       "Clipes curtos, trends e dicas rápidas de performance.",
+  },
+  {
+    label: "LinkedIn",
+    icon: <Linkedin className="w-5 h-5" />,
+    href: "https://www.linkedin.com/in/rafael-barleze-057a19114/",
+    description:
+      "Conecte-se comigo no LinkedIn.",
   },
 ];
 

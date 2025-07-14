@@ -19,6 +19,7 @@ import videoThumb1 from "@/assets/video-thumb-1.jpg";
 import videoThumb2 from "@/assets/video-thumb-2.jpg";
 import videoThumb3 from "@/assets/video-thumb-3.jpg";
 import { useState } from "react";
+import { FaTiktok } from "react-icons/fa";
 
 const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -413,11 +414,17 @@ const Index = () => {
               <a href="https://www.instagram.com.br/rafabarleze" className="text-muted-foreground hover:text-accent transition-colors">
                 <Instagram size={24} />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-accent transition-colors">
+              <a href="https://www.youtube.com/@rafa.barleze" className="text-muted-foreground hover:text-accent transition-colors">
                 <Youtube size={24} />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-accent transition-colors">
+              <a href="https://www.facebook.com/esp.rafabarleze" className="text-muted-foreground hover:text-accent transition-colors">
                 <Facebook size={24} />
+              </a>
+              <a href="https://www.tiktok.com/@rafa.barleze" className="text-muted-foreground hover:text-accent transition-colors">
+                <FaTiktok size={24} />
+              </a>
+              <a href="https://www.linkedin.com/in/rafael-barleze-057a19114/" className="text-muted-foreground hover:text-accent transition-colors">
+                <Linkedin size={24} />
               </a>
             </div>
           </div>
