@@ -27,12 +27,14 @@ const Index = () => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  const baseURL = 'https://app.rafabarleze.com.br'
+
   const redirectToCreateAccount = () => {
-    window.location.href = 'https://rafabarlezegetmemboxcom.getmembox.com/register';
+    window.location.href = `${baseURL}/register`;
   };
 
   const redirectToLogin = () => {
-    window.location.href = 'https://rafabarlezegetmemboxcom.getmembox.com/login';
+    window.location.href = `${baseURL}/login`;
   };
 
   return (
