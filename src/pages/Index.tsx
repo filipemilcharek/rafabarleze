@@ -11,6 +11,7 @@ import {
   Instagram,
   Youtube,
   Linkedin,
+  Facebook,
   ChevronDown
 } from "lucide-react";
 import heroImage from "@/assets/hero-image.jpg";
@@ -24,6 +25,14 @@ const Index = () => {
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const redirectToCreateAccount = () => {
+    window.location.href = 'https://rafabarlezegetmemboxcom.getmembox.com/register';
+  };
+
+  const redirectToLogin = () => {
+    window.location.href = 'https://rafabarlezegetmemboxcom.getmembox.com/login';
   };
 
   return (
@@ -61,7 +70,7 @@ const Index = () => {
               </div>
             </div>
             
-            <Button variant="hero" size="lg" className="text-lg px-8 py-4">
+            <Button variant="hero" size="lg" className="text-lg px-8 py-4" onClick={redirectToCreateAccount}>
               Crie sua conta gratuita →
             </Button>
           </div>
@@ -171,7 +180,7 @@ const Index = () => {
                   ))}
                 </div>
                 <blockquote className="text-lg mb-4">
-                  "Em 3 meses, melhorei meu VO₂ máx seguindo as orientações do hub."
+                  "Em 3 meses, melhorei meu VO₂ máx seguindo as orientações do Rafa."
                 </blockquote>
                 <cite className="text-accent font-semibold">— Marina L., Triatleta</cite>
               </CardContent>
@@ -320,7 +329,7 @@ const Index = () => {
           </div>
           
           <div className="text-center mt-12">
-            <Button variant="cta" size="lg" className="text-lg px-8 py-4">
+            <Button variant="cta" size="lg" className="text-lg px-8 py-4" onClick={redirectToCreateAccount}>
               Começar Agora →
             </Button>
           </div>
@@ -380,7 +389,7 @@ const Index = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-8 text-primary">
             Pronto para transformar ciência em performance?
           </h2>
-          <Button variant="hero" size="lg" className="text-xl px-12 py-6">
+          <Button variant="hero" size="lg" className="text-xl px-12 py-6" onClick={redirectToCreateAccount}>
             Crie sua conta e comece hoje →
           </Button>
         </div>
@@ -392,21 +401,21 @@ const Index = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="text-center md:text-left">
               <p className="text-sm text-muted-foreground">
-                © 2025 Rafa Barleze Hub • 
+                © 2025 Rafa Barleze • 
                 <a href="#" className="hover:text-accent transition-colors"> Termos</a> • 
                 <a href="#" className="hover:text-accent transition-colors"> Privacidade</a> • 
                 <a href="#" className="hover:text-accent transition-colors"> Contato</a>
               </p>
             </div>
             <div className="flex gap-4">
-              <a href="#" className="text-muted-foreground hover:text-accent transition-colors">
+              <a href="https://www.instagram.com.br/rafabarleze" className="text-muted-foreground hover:text-accent transition-colors">
                 <Instagram size={24} />
               </a>
               <a href="#" className="text-muted-foreground hover:text-accent transition-colors">
                 <Youtube size={24} />
               </a>
               <a href="#" className="text-muted-foreground hover:text-accent transition-colors">
-                <Linkedin size={24} />
+                <Facebook size={24} />
               </a>
             </div>
           </div>
