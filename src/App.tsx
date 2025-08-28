@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LinkTree from "./pages/LinkTree";
+import Mentoria from "./pages/landing-pages/Mentoria";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="*" element={<NotFound />} />
           <Route path="/linktree" element={<LinkTree />} />
+          <Route path="/mentoria" element={<Mentoria />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
