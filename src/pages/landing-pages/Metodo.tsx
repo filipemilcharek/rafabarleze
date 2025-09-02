@@ -36,7 +36,7 @@ const Logo = () => (
 )
 
 // Main Component for the Mentorship Landing Page
-export default function Mentoria() {
+export default function Metodo() {
   const [openFaq, setOpenFaq] = React.useState(null);
 
   const toggleFaq = (index) => {
@@ -89,21 +89,21 @@ export default function Mentoria() {
 
   const faqData = [
     {
-      question: "Para quem é a mentoria?",
-      answer: "A mentoria é para profissionais e estudantes de saúde e performance (educadores físicos, nutricionistas, fisioterapeutas), atletas que buscam otimizar seus resultados e qualquer pessoa que queira aplicar a ciência da alta performance em sua carreira e vida."
+      question: "Para quem é o Método RB?",
+      answer: "O Método RB é para profissionais e estudantes de saúde e performance (educadores físicos, nutricionistas, fisioterapeutas), atletas que buscam otimizar seus resultados e qualquer pessoa que queira aplicar a ciência da alta performance em sua carreira e vida."
     },
     {
       question: "Como funcionam as aulas?",
-      answer: "Teremos encontros semanais ao vivo e online com o Rafa Barleze e convidados. Todas as aulas serão gravadas e disponibilizadas na área de membros para você assistir quando quiser."
+      answer: "DEFINIR"
     },
     {
       question: "Por quanto tempo terei acesso?",
-      answer: "Você terá acesso vitalício a todo o conteúdo da mentoria, incluindo as gravações das aulas e o material de apoio, além de acesso por 1 ano à comunidade interativa."
+      answer: "DEFINIR: Você terá acesso vitalício a todo o conteúdo do Método, incluindo o material de apoio, além de acesso por 1 ano à comunidade interativa."
     },
-    {
-      question: "E se eu não puder participar de uma aula ao vivo?",
-      answer: "Não se preocupe! Todas as aulas são gravadas e ficam disponíveis na plataforma para você assistir no seu tempo. Você também poderá tirar suas dúvidas na nossa comunidade exclusiva."
-    },
+    // {
+    //   question: "E se eu não puder participar de uma aula ao vivo?",
+    //   answer: "Não se preocupe! Todas as aulas são gravadas e ficam disponíveis na plataforma para você assistir no seu tempo. Você também poderá tirar suas dúvidas na nossa comunidade exclusiva."
+    // },
   ];
 
   const testimonials = [
@@ -118,7 +118,7 @@ export default function Mentoria() {
       title: "Nutricionista Esportiva"
     },
     {
-      quote: "Participei da mentoria e o acesso à comunidade e aos convidados foi surreal. O networking e a troca de experiências valeram o investimento por si só.",
+      quote: "Participei do Método RB e o acesso à comunidade e aos convidados foi surreal. O networking e a troca de experiências valeram o investimento por si só.",
       name: "Pedro Martins",
       title: "Atleta Profissional"
     }
@@ -210,7 +210,7 @@ export default function Mentoria() {
         {/* Course Details Section */}
         <section className="py-16 md:py-24 bg-[#1d222a]">
           <div className="container mx-auto px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-black text-[#ddb36e]">A Mentoria em Grupo que vai Elevar seu Nível</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-[#ddb36e]">O Método que vai Elevar seu Nível</h2>
             <p className="mt-4 text-lg max-w-3xl mx-auto text-[#e0cdad]/80">
               Uma jornada de 12 semanas para você dominar os pilares da alta performance, com acompanhamento direto e uma comunidade engajada.
             </p>
@@ -258,7 +258,7 @@ export default function Mentoria() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-16 md:py-24 bg-[#1d222a]">
+        {/* <section className="py-16 md:py-24 bg-[#1d222a]">
           <div className="container mx-auto px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-black text-[#ddb36e]">O Que Dizem os Profissionais</h2>
@@ -278,7 +278,7 @@ export default function Mentoria() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Pricing Section */}
         <section id="pricing" className="py-16 md:py-24">
@@ -288,19 +288,19 @@ export default function Mentoria() {
               <ul className="mt-8 space-y-4">
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">12 semanas de mentoria em grupo</span>
+                  <span className="text-[#e0cdad]/90">12 semanas para mudar o jogo</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Aulas semanais ao vivo com Rafa Barleze e convidados</span>
+                  <span className="text-[#e0cdad]/90">DEFINIR: Aulas semanais ao vivo com Rafa Barleze e convidados</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Acesso por 1 ano à comunidade interativa exclusiva</span>
+                  <span className="text-[#e0cdad]/90">DEFINIR: Acesso por 1 ano à comunidade interativa exclusiva</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Acesso vitalício às gravações e materiais</span>
+                  <span className="text-[#e0cdad]/90">DEFINIR: Acesso vitalício às gravações e materiais</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
