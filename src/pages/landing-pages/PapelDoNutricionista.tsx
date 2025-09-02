@@ -1,10 +1,7 @@
 import React, { useEffect } from 'react';
-
-// As imagens agora são carregadas a partir de URLs para resolver o erro de caminho.
-// Substitua estas URLs se tiver as imagens hospedadas em outro lugar.
+import Footer from '@/components/sections/footer';
 import logo from "@/assets/logo.png";
-
-import rafa from "@/assets/rafa.png";
+import rafacircle from "@/assets/rafacircle.png";
 
 
 // COLOR PALETTE:
@@ -110,7 +107,7 @@ export default function App() {
       <main>
         <section className="relative text-center pt-36 pb-32 px-4 overflow-hidden">
           <img 
-            src={rafa} 
+            src={rafacircle} 
             alt="Rafael Barleze" 
             className="absolute inset-0 w-full h-full object-cover object-top opacity-30" 
           />
@@ -198,7 +195,7 @@ export default function App() {
           <div className="container mx-auto max-w-5xl">
             <div className="bg-[#1d222a] border border-[#3c3c3c] p-8 md:p-12 rounded-lg flex flex-col md:flex-row items-center gap-10">
               <img 
-                src={rafa}
+                src={rafacircle}
                 alt="Rafael Barleze"
                 className="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover border-4 border-[#ddb36e] flex-shrink-0"
               />
@@ -233,13 +230,7 @@ export default function App() {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="py-8 px-4 border-t border-[#3c3c3c]">
-        <div className="container mx-auto text-center text-[#3c3c3c]">
-          <p>&copy; {new Date().getFullYear()} Rafael Barleze - Saúde e Performance. Todos os direitos reservados.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

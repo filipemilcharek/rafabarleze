@@ -20,6 +20,7 @@ import videoThumb2 from "@/assets/video-thumb-2.jpg";
 import videoThumb3 from "@/assets/video-thumb-3.jpg";
 import { useState } from "react";
 import { FaTiktok } from "react-icons/fa";
+import Footer from "@/components/sections/footer";
 
 const Index = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -154,7 +155,7 @@ const Index = () => {
       </section>
 
       {/* Social Proof Section */}
-      <section className="py-20 px-6">
+      {/* <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-16 text-primary">
             Destaques da Comunidade
@@ -204,10 +205,10 @@ const Index = () => {
             </Card>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Video Testimonials Section */}
-      <section className="py-20 px-6 bg-secondary/20">
+      {/* <section className="py-20 px-6 bg-secondary/20">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-16 text-primary">
             Depoimentos em Vídeo
@@ -232,17 +233,16 @@ const Index = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Pricing Section */}
-      <section className="py-20 px-6">
+      {/* <section className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-16 text-primary">
             Planos & Preços
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Free Plan */}
             <Card className="bg-gradient-card border-accent/20">
               <CardHeader className="text-center">
                 <CardTitle className="text-2xl">Free</CardTitle>
@@ -269,7 +269,6 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            {/* Pro Plan */}
             <Card className="bg-gradient-card border-accent shadow-glow relative">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                 <Badge className="bg-accent text-accent-foreground">Mais Popular</Badge>
@@ -303,7 +302,6 @@ const Index = () => {
               </CardContent>
             </Card>
 
-            {/* Elite Plan */}
             <Card className="bg-gradient-card border-accent/20">
               <CardHeader className="text-center">
                 <CardTitle className="text-2xl">Elite</CardTitle>
@@ -337,7 +335,7 @@ const Index = () => {
             </Button>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* FAQ Section */}
       <section className="py-20 px-6 bg-secondary/20">
@@ -399,37 +397,7 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 bg-secondary border-t border-accent/20">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="text-center md:text-left">
-              <p className="text-sm text-muted-foreground">
-                © 2025 Rafa Barleze • 
-                <a href="#" className="hover:text-accent transition-colors"> Termos</a> • 
-                <a href="#" className="hover:text-accent transition-colors"> Privacidade</a> • 
-                <a href="#" className="hover:text-accent transition-colors"> Contato</a>
-              </p>
-            </div>
-            <div className="flex gap-4">
-              <a href="https://www.instagram.com.br/rafabarleze" className="text-muted-foreground hover:text-accent transition-colors">
-                <Instagram size={24} />
-              </a>
-              <a href="https://www.youtube.com/@rafa.barleze" className="text-muted-foreground hover:text-accent transition-colors">
-                <Youtube size={24} />
-              </a>
-              <a href="https://www.facebook.com/esp.rafabarleze" className="text-muted-foreground hover:text-accent transition-colors">
-                <Facebook size={24} />
-              </a>
-              <a href="https://www.tiktok.com/@rafa.barleze" className="text-muted-foreground hover:text-accent transition-colors">
-                <FaTiktok size={24} />
-              </a>
-              <a href="https://www.linkedin.com/in/rafael-barleze-057a19114/" className="text-muted-foreground hover:text-accent transition-colors">
-                <Linkedin size={24} />
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
