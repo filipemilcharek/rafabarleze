@@ -30,12 +30,9 @@ const BarChart = ({ className }) => (
     </svg>
 );
 
-const Rocket = ({ className }) => (
+const LightningBolt = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.3.05-3.18-.65-.87-2.12-1.42-3.18-.05z" />
-        <path d="m12 15-3-3a9 9 0 0 1 3-13.5 9 9 0 0 1 13.5 3L15 12Z" />
-        <path d="M15 12h3v3" />
-        <path d="M17.5 17.5c.58.58 1.5.58 2.08 0s.58-1.5 0-2.08-.58-.58-2.08 0-.58 1.5 0 2.08z" />
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
     </svg>
 );
 
@@ -199,7 +196,7 @@ export default function Suplementacao() {
         />
         <div className="relative z-20 container mx-auto px-4 py-20">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-4">
-            <span className="block text-amber-400">Ganho de Massa Magra e Performance</span>
+            <span className="block text-amber-400">Ganho de Massa Magra e Performance:</span>
             <span className="block">Suplementação com Base Científica.</span>
           </h1>
           <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-200 mb-8">
@@ -231,7 +228,7 @@ export default function Suplementacao() {
               <p className="text-gray-400">Chega de achismos. Aprenda o que a ciência realmente comprova.</p>
             </div>
             <div className="flex flex-col items-center">
-              <Rocket className="w-12 h-12 text-amber-400 mb-4" />
+              <LightningBolt className="w-12 h-12 text-amber-400 mb-4" />
               <h3 className="text-xl font-bold mb-2">APLICABILIDADE IMEDIATA</h3>
               <p className="text-gray-400">Para atletas, pacientes e para otimizar seus próprios resultados.</p>
             </div>
@@ -315,7 +312,7 @@ export default function Suplementacao() {
                     <p className="text-gray-400">Que querem uma vantagem competitiva real e sustentável.</p>
                 </div>
                 <div className="bg-gray-900 p-8 rounded-lg">
-                    <Rocket className="w-12 h-12 text-amber-400 mx-auto mb-4"/>
+                    <LightningBolt className="w-12 h-12 text-amber-400 mx-auto mb-4"/>
                     <h3 className="text-xl font-bold mb-2">Entusiastas do Treino</h3>
                     <p className="text-gray-400">Cansados de jogar dinheiro fora com promessas vazias.</p>
                 </div>
