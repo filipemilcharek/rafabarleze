@@ -3,6 +3,7 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import mentoria from "@/assets/mentoria.png";
 import logo from "@/assets/logo.png";
+import rafacircle from "@/assets/rafacircle.png";
 import Footer from '@/components/sections/footer';
 import Header from '@/components/sections/header';
 
@@ -64,9 +65,19 @@ const Logo = () => (
 // --- Componente do Modal ---
 const WaitlistModal = ({ isOpen, onClose, db }) => {
     const [email, setEmail] = useState('');
-    const [track, setTrack] = useState('SAUDE');
+    const [track, setTrack] = useState('Trilha Saúde e Performance');
     const [status, setStatus] = useState('idle'); // idle, loading, success, error
     const [message, setMessage] = useState('');
+
+    useEffect(() => {
+    if (!isOpen) {
+        const timer = setTimeout(() => {
+            setStatus('idle');
+            setMessage('');
+        }, 300);
+        return () => clearTimeout(timer);
+    }
+    }, [isOpen]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -79,7 +90,7 @@ const WaitlistModal = ({ isOpen, onClose, db }) => {
         setMessage('');
 
         try {
-            const origin = `Lista de Espera - Mentoria ${track}`;
+            const origin = `Lista de Espera - Mentoria`;
             await addDoc(collection(db, "waitlist_mentoria"), {
                 email: email,
                 track: track,
@@ -89,10 +100,9 @@ const WaitlistModal = ({ isOpen, onClose, db }) => {
             setStatus('success');
             setMessage('Inscrição na lista de espera realizada com sucesso!');
             setEmail('');
-            setTrack('SAUDE');
+            setTrack('Trilha Saúde e Performance');
             setTimeout(() => {
                  onClose();
-                 setStatus('idle');
             }, 3000);
         } catch (error) {
             console.error("Erro ao adicionar documento: ", error);
@@ -134,8 +144,8 @@ const WaitlistModal = ({ isOpen, onClose, db }) => {
                                 onChange={(e) => setTrack(e.target.value)}
                                 className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-yellow-500"
                             >
-                                <option value="SAUDE">Saúde e Performance</option>
-                                <option value="CARREIRA">Carreira</option>
+                                <option value="Trilha Saúde e Performance">Saúde e Performance</option>
+                                <option value="Trilha Carreira">Carreira</option>
                             </select>
                         </div>
                         <button
@@ -166,12 +176,13 @@ export default function Mentoria() {
     useEffect(() => {
         try {
             const firebaseConfig = {
-                apiKey: "YOUR_API_KEY",
-                authDomain: "YOUR_AUTH_DOMAIN",
-                projectId: "YOUR_PROJECT_ID",
-                storageBucket: "YOUR_STORAGE_BUCKET",
-                messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-                appId: "YOUR_APP_ID"
+                apiKey: "AIzaSyBZhCUh07Ujkm-CQ7dY4yT6X3GlTNOiFrQ",
+                authDomain: "rafabarleze-leads.firebaseapp.com",
+                projectId: "rafabarleze-leads",
+                storageBucket: "rafabarleze-leads.appspot.com",
+                messagingSenderId: "219511341290",
+                appId: "1:219511341290:web:1026f05a072e752cc1d793",
+                measurementId: "G-RBL7BDQP8B"
             };
             const app = initializeApp(firebaseConfig);
             setDb(getFirestore(app));
@@ -193,24 +204,12 @@ export default function Mentoria() {
             `}</style>
             
             {/* Header */}
-            {/* <header className="absolute top-0 left-0 w-full z-10 py-6 px-4 md:px-8">
-                <div className="container mx-auto flex justify-between items-center">
-                    <h1 className="text-2xl font-bold tracking-tight">
-                        <span className="text-yellow-400">Rafa</span> Barleze
-                    </h1>
-                </div>
-            </header> */}
-
             <Header />
             {/* Hero Section */}
             <main className="relative overflow-hidden">
                 <section className="pt-32 pb-20 md:pt-48 md:pb-28 text-center relative bg-black">
                     <div className="absolute inset-0 bg-grid-yellow-500/10 [mask-image:linear-gradient(to_bottom,white_5%,transparent_80%)]"></div>
                     <div className="container mx-auto px-4 z-10 relative">
-                        {/* <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4 leading-tight">
-                            Mentoria em Grupo <br />
-                            <span className="text-yellow-400">Método RB</span>
-                        </h2> */}
                         <img
                             src={mentoria}
                             alt="Método RB" 
@@ -294,7 +293,7 @@ export default function Mentoria() {
                     <div className="container mx-auto px-4">
                         <div className="flex flex-col lg:flex-row items-center gap-12">
                             <div className="lg:w-1/3 text-center lg:text-left">
-                                <img src="https://placehold.co/400x400/111827/FBBF24?text=RB" alt="Rafael Barleze" className="rounded-full w-48 h-48 lg:w-64 lg:h-64 mx-auto lg:mx-0 mb-6 border-4 border-yellow-500/50" />
+                                <img src={rafacircle} alt="Rafael Barleze" className="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover border-4 border-yellow-500/50" />
                                 <h3 className="text-3xl font-bold">Rafael Barleze</h3>
                                 <p className="text-yellow-400">Coordenador de Ciência, Saúde e Performance</p>
                             </div>
