@@ -87,11 +87,11 @@ export default function Metodo() {
     },
     {
       question: "Como funcionam as aulas?",
-      answer: "DEFINIR"
+      answer: "Serão aulas gravadas onde o Rafa vai passar todo o conhecimento necessário pra te levar pro próximo nível."
     },
     {
       question: "Por quanto tempo terei acesso?",
-      answer: "DEFINIR: Você terá acesso vitalício a todo o conteúdo do Método, incluindo o material de apoio, além de acesso por 1 ano à comunidade interativa."
+      answer: "Você terá acesso vitalício a todo o conteúdo do Método, incluindo o material de apoio, além de acesso por 1 ano à comunidade exclusiva."
     },
     // {
     //   question: "E se eu não puder participar de uma aula ao vivo?",
@@ -286,15 +286,15 @@ export default function Metodo() {
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">DEFINIR: Aulas semanais ao vivo com Rafa Barleze e convidados</span>
+                  <span className="text-[#e0cdad]/90">Aulas semanais com o Rafa Barleze e convidados</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">DEFINIR: Acesso por 1 ano à comunidade interativa exclusiva</span>
+                  <span className="text-[#e0cdad]/90">Acesso por 1 ano à comunidade interativa exclusiva</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">DEFINIR: Acesso vitalício às gravações e materiais</span>
+                  <span className="text-[#e0cdad]/90">Acesso por 1 ano às aulas, o acesso aos materiais de apoio é vitalício</span>
                 </li>
                 <li className="flex items-start">
                   <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
