@@ -9,6 +9,9 @@ import LinkTree from "./pages/LinkTree";
 import PapelDoNutricionista from "./pages/landing-pages/PapelDoNutricionista"
 import Metodo from "./pages/landing-pages/Metodo";
 import EbookCorrida from "./pages/landing-pages/EbookCorrida";
+import Suplementacao from "./pages/landing-pages/Suplementacao";
+import Mentoria from "./pages/landing-pages/Mentoria";
+import Palestras from "./pages/landing-pages/Palestras";
 
 const queryClient = new QueryClient();
 
@@ -25,6 +28,9 @@ const App = () => (
           <Route path="/metodo" element={<Metodo />} />
           <Route path="/papel-do-nutri" element={<PapelDoNutricionista />} />
           <Route path="/ebook-corrida" element={<EbookCorrida />} />
+          <Route path="/curso-suplementacao" element={<Suplementacao />} />
+          <Route path="/mentoria" element={<Mentoria />} />
+          {/* <Route path="/palestras" element={<Palestras />} /> */}
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

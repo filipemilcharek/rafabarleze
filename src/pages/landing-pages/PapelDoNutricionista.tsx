@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
+import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
 import logo from "@/assets/logo.png";
+import rafanutri from "@/assets/rafanutri.jpg";
 import rafacircle from "@/assets/rafacircle.png";
 
 
@@ -94,22 +96,24 @@ export default function App() {
   return (
     <div className="bg-[#1a1e23] text-[#e0cdad] [font-family:_'Inter',_sans-serif] leading-relaxed">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1e23]/80 backdrop-blur-sm">
+      {/* <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1e23]/80 backdrop-blur-sm">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <Logo />
           <a href="#investment" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-2 px-6 rounded-lg hover:bg-[#e0cdad] transition-colors duration-300">
             INSCREVA-SE
           </a>
         </div>
-      </header>
+      </header> */}
+      <Header />
 
       {/* Hero Section */}
       <main>
         <section className="relative text-center pt-36 pb-32 px-4 overflow-hidden">
           <img 
-            src={rafacircle} 
-            alt="Rafael Barleze" 
-            className="absolute inset-0 w-full h-full object-cover object-top opacity-30" 
+            src={rafanutri} 
+            alt="Rafael Barleze"
+            // CORREÇÃO 1: Adicionado 'object-center' para mobile e 'lg:object-top' para desktop
+            className="absolute inset-0 w-full h-full object-cover object-center lg:object-top opacity-30" 
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1a1e23] via-[#1a1e23]/50 to-transparent"></div>
           
@@ -176,7 +180,7 @@ export default function App() {
                 <div className="grid md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
                         <div key={index} className="bg-[#1a1e23] p-8 rounded-lg border border-[#3c3c3c] flex flex-col">
-                           <div className="flex mb-4">
+                            <div className="flex mb-4">
                                 {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 text-[#ddb36e]" />)}
                             </div>
                             <p className="text-[#e0cdad]/80 mb-6 flex-grow">"{testimonial.text}"</p>
@@ -216,14 +220,15 @@ export default function App() {
         <section id="investment" className="py-20 px-4 bg-[#1d222a]">
           <div className="container mx-auto max-w-3xl text-center">
             <h3 className="text-4xl md:text-5xl font-bold mb-4">Seu Investimento Para Entrar na Elite</h3>
-            <p className="text-5xl font-black my-8 text-[#ddb36e]">R$ 599,90</p>
-            <div className="bg-[#1a1e23] border border-[#3c3c3c] rounded-lg p-8 my-10 max-w-md mx-auto text-left space-y-4">
+            {/* CORREÇÃO 2: Alterada a margem de 'my-8' para 'mt-8 mb-12' para criar mais espaço abaixo */}
+            <p className="text-5xl font-black mt-8 mb-12 text-[#ddb36e]">R$ 89,90</p>
+            <div className="bg-[#1a1e23] border border-[#3c3c3c] rounded-lg p-8 max-w-md mx-auto text-left space-y-4">
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> <strong>5 aulas</strong> em vídeo, diretas ao ponto.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> Acesso <strong>vitalício</strong> ao conteúdo.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> <strong>Certificado</strong> de conclusão.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> Estratégias <strong>validadas em campo</strong>.</p>
             </div>
-            <a href="#buy-link" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-12 rounded-md text-xl hover:bg-[#e0cdad] transition-all transform hover:scale-105">
+            <a href="#buy-link" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-12 rounded-md text-xl hover:bg-[#e0cdad] transition-all transform hover:scale-105 mt-10">
               QUERO TRANSFORMAR MINHA CARREIRA
             </a>
             <p className="mt-6 text-sm text-[#e0cdad]/50">Garantia incondicional de 7 dias.</p>
@@ -234,4 +239,3 @@ export default function App() {
     </div>
   );
 }
-

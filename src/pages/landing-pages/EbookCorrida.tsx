@@ -155,7 +155,7 @@ export default function EbookLandingPage() {
           <div className="text-2xl font-bold tracking-wider font-title text-[#D7A82E]">RAFAEL BARLEZE</div>
           <nav className="hidden md:flex space-x-6">
             <a href="#sobre" className="hover:text-[#D7A82E] transition-colors">Sobre o Ebook</a>
-            <a href="#autor" className="hover:text-[#D7A82E] transition-colors">O Autor</a>
+            {/* <a href="#autor" className="hover:text-[#D7A82E] transition-colors">O Autor</a> */}
           </nav>
         </div>
       </header>

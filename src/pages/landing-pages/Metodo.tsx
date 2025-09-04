@@ -7,6 +7,7 @@ import inter from "@/assets/inter.png";
 import barcelona from "@/assets/barcelona.png";
 import athletico from "@/assets/athletico.png";
 import Footer from '@/components/sections/footer';
+import Header from '@/components/sections/header';
 
 const CheckCircleIcon = ({ className }) => (
   <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -134,14 +135,15 @@ export default function Metodo() {
       `}</style>
       <div className="bg-[#1a1e23] text-[#e0cdad] font-normal antialiased">
         {/* Header */}
-        <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1e23]/80 backdrop-blur-sm">
+        {/* <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1e23]/80 backdrop-blur-sm">
           <div className="container mx-auto px-6 py-4 flex justify-between items-center">
             <Logo />
             <a href="#pricing" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-2 px-6 rounded-lg hover:bg-[#e0cdad] transition-colors duration-300">
               INSCREVA-SE
             </a>
           </div>
-        </header>
+        </header> */}
+        <Header />
 
         {/* Hero Section */}
         <section
@@ -273,7 +275,7 @@ export default function Metodo() {
         </section> */}
 
         {/* Pricing Section */}
-        <section id="pricing" className="py-16 md:py-24">
+        <section id="investment" className="py-16 md:py-24">
           <div className="container mx-auto px-6">
             <div className="max-w-2xl mx-auto bg-[#1d222a] rounded-lg p-8 md:p-12 border-2 border-[#ddb36e]">
               <h2 className="text-3xl font-black text-center text-[#ddb36e]">Acesso Imediato à Elite da Performance</h2>
