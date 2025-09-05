@@ -208,7 +208,7 @@ export default function Suplementacao() {
             rel="noopener noreferrer"
             className="inline-block bg-amber-500 text-gray-900 font-bold text-lg px-10 py-4 rounded-lg shadow-lg transform hover:scale-105 transition-transform duration-300"
           >
-            QUERO DOMINAR A SUPLEMENTAÇÃO CIENTÍFICA
+            QUERO DOMINAR A SUPLEMENTAÇÃO
           </a>
         </div>
       </section>
