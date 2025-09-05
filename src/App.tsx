@@ -30,7 +30,7 @@ const App = () => (
           <Route path="/ebook-corrida" element={<EbookCorrida />} />
           <Route path="/curso-suplementacao" element={<Suplementacao />} />
           <Route path="/mentoria" element={<Mentoria />} />
-          {/* <Route path="/palestras" element={<Palestras />} /> */}
+          <Route path="/palestras" element={<Palestras />} /> 
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

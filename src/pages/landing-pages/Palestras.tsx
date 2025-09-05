@@ -1,10 +1,8 @@
 import React from 'react';
 import barca from "@/assets/barca.jpg";
+import hero from "@/assets/hero-image.jpg";
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
-
-// --- INÍCIO DOS COMPONENTES DA PÁGINA DE PALESTRAS ---
-// Você pode manter esses componentes aqui ou movê-los para arquivos separados conforme sua preferência.
 
 // Componente Hero Section
 const HeroSection = () => (
@@ -50,8 +48,7 @@ const AboutSection = () => (
                     </p>
                 </div>
                 <div className="flex justify-center">
-                    {/* Lembre-se de substituir a imagem por um import local, como no seu exemplo */}
-                    <img src="https://placehold.co/500x500/1f2937/f59e0b?text=Rafael+Barleze" alt="Foto de Rafael Barleze" className="rounded-xl shadow-2xl shadow-amber-500/10 w-full max-w-md"/>
+                    <img src={hero} alt="Foto de Rafael Barleze" className="rounded-xl shadow-2xl shadow-amber-500/10 w-full max-w-md"/>
                 </div>
             </div>
         </div>
@@ -81,52 +78,41 @@ const LecturesSection = () => (
 );
 
 // Componente Contato
-const ContactSection = () => (
-    <section id="investment" className="py-20 md:py-28 bg-gray-900">
-        <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold">Pronto para Elevar o Nível da sua Equipe?</h2>
-                <p className="text-lg text-gray-300 mt-2 max-w-2xl mx-auto">Preencha o formulário abaixo para solicitar uma proposta e levar a vanguarda da ciência do esporte para sua organização.</p>
-            </div>
+const ContactSection = () => {
+    const whatsappUrl = "https://wa.me/5551996987959?text=Olá%20Rafa,%20vim%20pelo%20site%20e%20tenho%20interesse%20em%20sua%20palestra.";
+    
+    // Icon component for WhatsApp
+    const WhatsAppIcon = ({ className }) => (
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 4.315 1.731 6.269l-.992 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.521.074-.792.372-.271.296-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+        </svg>
+    );
 
-            <div className="max-w-2xl mx-auto">
-                <form action="mailto:palestras@rafabarleze.com.br" method="POST" encType="text/plain">
-                    <div className="grid sm:grid-cols-2 gap-6">
-                        <div>
-                            <label htmlFor="nome" className="block text-sm font-medium text-gray-200 mb-2">Nome Completo</label>
-                            <input type="text" id="nome" name="Nome" className="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-amber-500" required />
-                        </div>
-                        <div>
-                            <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-2">E-mail</label>
-                            <input type="email" id="email" name="Email" className="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-amber-500" required />
-                        </div>
-                        <div>
-                            <label htmlFor="telefone" className="block text-sm font-medium text-gray-200 mb-2">Telefone</label>
-                            <input type="tel" id="telefone" name="Telefone" className="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-                        </div>
-                         <div>
-                            <label htmlFor="cidade" className="block text-sm font-medium text-gray-200 mb-2">Empresa / Cidade</label>
-                            <input type="text" id="cidade" name="Cidade" className="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-amber-500" required />
-                        </div>
-                    </div>
-                    <div className="mt-6">
-                        <label htmlFor="mensagem" className="block text-sm font-medium text-gray-200 mb-2">Mensagem</label>
-                        <textarea id="mensagem" name="Mensagem" rows={5} className="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:ring-2 focus:ring-amber-500" placeholder="Fale um pouco sobre seu evento ou necessidade..."></textarea>
-                    </div>
-                    <div className="mt-8 text-center">
-                        <button type="submit" className="bg-amber-500 text-gray-900 font-bold py-3 px-10 rounded-lg text-lg hover:bg-amber-400 transition-transform transform hover:scale-105">
-                            Enviar Contato
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-);
+    return (
+        <section id="contato" className="py-20 md:py-28 bg-gray-900">
+            <div className="container mx-auto px-6">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl md:text-4xl font-bold">Pronto para Elevar o Nível da sua Equipe?</h2>
+                    <p className="text-lg text-gray-300 mt-2 max-w-2xl mx-auto">Clique no botão abaixo para iniciar uma conversa e solicitar uma proposta. Leve a vanguarda da ciência do esporte para sua organização.</p>
+                </div>
 
+                <div className="max-w-2xl mx-auto text-center">
+                    <a 
+                        href={whatsappUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-3 bg-green-500 text-white font-bold py-4 px-10 rounded-lg text-lg hover:bg-green-600 transition-colors duration-300 transform hover:scale-105"
+                    >
+                        <WhatsAppIcon className="w-6 h-6" />
+                        Entrar em Contato pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    );
+};
 
 // --- COMPONENTE PRINCIPAL DA PÁGINA ---
-// Este é o componente que você deve importar e usar em seu site.
 export default function PalestrasPage() {
   return (
     <div className="bg-gray-900 text-white font-sans">
