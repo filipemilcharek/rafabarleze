@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react';
 import Header from '@/components/sections/header';
 import Footer from '@/components/sections/footer';
-import logo from "@/assets/logo.png";
+import gremio from "@/assets/gremio.png";
+import inter from "@/assets/inter.png";
+import barcelona from "@/assets/barcelona.png";
+import athletico from "@/assets/athletico.png";
 import rafanutri from "@/assets/rafanutri.jpg";
 import rafacircle from "@/assets/rafacircle.png";
 
@@ -50,13 +53,49 @@ const Star = ({ className }) => (
     </svg>
 );
 
-const Logo = () => (
-    <img
-        src={logo}
-        alt="Logo Rafael Barleze" 
-        className="w-14 h-full object-cover shadow-2xl shadow-[#1a1e23]/50"
-    />
-)
+  
+  const clubs = [
+    { 
+      name: "Grêmio FBPA", 
+      logo: (
+        <img
+            src={gremio}
+            alt="Gremio" 
+            className="h-14 w-auto mb-2 md:mb-0 md:mr-2"
+        />
+      )
+    },
+    { 
+      name: "Athletico Paranaense", 
+      logo: (
+        <img
+            src={athletico}
+            alt="Athletico" 
+            className="h-14 w-auto mb-2 md:mb-0 md:mr-2"
+        />
+      )
+    },
+    { 
+      name: "SC Internacional", 
+      logo: (
+        <img
+            src={inter}
+            alt="Inter" 
+            className="h-auto w-14 mb-2 md:mb-0 md:mr-2"
+        />
+      )
+    },
+     { 
+      name: "Barça Sports Science Week", 
+      logo: (
+        <img
+            src={barcelona}
+            alt="Barcelona" 
+            className="h-auto w-14 mb-2 md:mb-0 md:mr-2"
+        />
+      )
+    },
+  ];
 
 
 // --- MAIN COMPONENT ---
@@ -171,7 +210,7 @@ export default function App() {
         </section>
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="py-20 px-4 bg-[#1d222a]">
+        {/* <section id="testimonials" className="py-20 px-4 bg-[#1d222a]">
             <div className="container mx-auto max-w-5xl">
                 <div className="text-center mb-16">
                     <h3 className="text-4xl font-bold">O Que Dizem Nossos Alunos</h3>
@@ -192,7 +231,7 @@ export default function App() {
                     ))}
                 </div>
             </div>
-        </section>
+        </section> */}
 
         {/* Mentor Section */}
         <section id="mentor" className="py-20 px-4">
@@ -205,11 +244,24 @@ export default function App() {
               />
               <div className="text-center md:text-left">
                 <h4 className="text-4xl font-bold text-[#e0cdad]">Conheça seu Mentor: Rafael Barleze</h4>
-                <p className="text-lg text-[#ddb36e] my-4">Aprenda com quem vive "do campo, do vestiário, da prática".</p>
+                <p className="text-lg text-[#ddb36e] my-4">Aprenda com quem tem experiência de campo e dos bastidores de grandes times, na prática.</p>
                 <ul className="space-y-3 text-left">
                   <li className="flex items-start"><Award className="w-5 h-5 text-[#ddb36e] mr-3 mt-1 shrink-0" /><span>Primeiro sul-americano a palestrar no <strong>Barça Sports Science Week</strong>.</span></li>
-                  <li className="flex items-start"><Award className="w-5 h-5 text-[#ddb36e] mr-3 mt-1 shrink-0" /><span>Coordenador Científico e de Performance nos <strong>maiores clubes do Brasil</strong> (Grêmio, Athletico-PR, Internacional).</span></li>
+                  <li className="flex items-start">
+                    <Award className="w-5 h-5 text-[#ddb36e] mr-3 mt-1 shrink-0" />
+                    <div>
+                      <span>Coordenador Científico e de Performance nos <strong>maiores clubes do Brasil</strong>.</span>
+                    </div>
+                  </li>
                   <li className="flex items-start"><Award className="w-5 h-5 text-[#ddb36e] mr-3 mt-1 shrink-0" /><span>Nutricionista (CRN8 15152) e Prof. de Educação Física (CREF/RS 743) com especialização em Ciências do Esporte.</span></li>
+                  <div className="flex flex-row items-center gap-x-4 mt-2">
+                    {clubs.map((club) => (
+                    <div key={club.name} className="flex flex-col items-center gap-1">
+                      {club.logo}
+                      <span className="text-xs font-bold text-center text-[#ddb36e] mt-1">{club.name}</span>
+                    </div>
+                    ))}
+                  </div>
                 </ul>
               </div>
             </div>
