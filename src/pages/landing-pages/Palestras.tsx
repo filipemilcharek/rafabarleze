@@ -89,7 +89,7 @@ const ContactSection = () => {
     );
 
     return (
-        <section id="contato" className="py-20 md:py-28 bg-gray-900">
+        <section id="investment" className="py-20 md:py-28 bg-gray-900">
             <div className="container mx-auto px-6">
                 <div className="text-center mb-12">
                     <h2 className="text-3xl md:text-4xl font-bold">Pronto para Elevar o Nível da sua Equipe?</h2>
