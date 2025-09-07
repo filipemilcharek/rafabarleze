@@ -1,4 +1,8 @@
 import React from 'react';
+import { useState, useEffect } from 'react';
+import { initializeApp } from 'firebase/app';
+import { getFirestore, collection, addDoc } from 'firebase/firestore';
+
 import barca from "@/assets/barca.jpg";
 import logo from "@/assets/logo.png";
 import metodo from "@/assets/metodo.png";
@@ -9,6 +13,12 @@ import athletico from "@/assets/athletico.png";
 import Footer from '@/components/sections/footer';
 import Header from '@/components/sections/header';
 
+// --- CONTROLE DE VAGAS ---
+// Altere para true para exibir a versão com preço e link de checkout.
+// Altere para false para exibir a versão com lista de espera.
+const VAGAS_ABERTAS = false;
+
+// --- Ícones ---
 const CheckCircleIcon = ({ className }) => (
   <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -21,100 +31,162 @@ const ChevronDownIcon = ({ className }) => (
     </svg>
 );
 
+const XIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+        <line x1="18" x2="6" y1="6" y2="18" />
+        <line x1="6" x2="18" y1="6" y2="18" />
+    </svg>
+);
+
 const Logo = () => (
     <img
         src={logo}
         alt="Logo Rafael Barleze" 
         className="w-14 h-full object-cover shadow-2xl shadow-[#1a1e23]/50"
     />
-)
+);
+
+
+// --- Componente do Modal ---
+const WaitlistModal = ({ isOpen, onClose, db }) => {
+    const [email, setEmail] = useState('');
+    const [status, setStatus] = useState('idle'); // idle, loading, success, error
+    const [message, setMessage] = useState('');
+
+    useEffect(() => {
+        if (!isOpen) {
+            const timer = setTimeout(() => {
+                setStatus('idle');
+                setMessage('');
+                setEmail('');
+            }, 300);
+            return () => clearTimeout(timer);
+        }
+    }, [isOpen]);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!email) {
+            setMessage('Por favor, insira um e-mail válido.');
+            setStatus('error');
+            return;
+        }
+        setStatus('loading');
+        setMessage('');
+
+        try {
+            const origin = 'Lista de Espera - Método RB';
+            await addDoc(collection(db, "waitlist_metodo_rb"), {
+                email: email,
+                origin: origin,
+                timestamp: new Date()
+            });
+            setStatus('success');
+            setMessage('Inscrição na lista de espera realizada com sucesso! Avisaremos você em breve.');
+            setEmail('');
+            setTimeout(() => {
+                onClose();
+            }, 3000);
+        } catch (error) {
+            console.error("Erro ao adicionar documento: ", error);
+            setStatus('error');
+            setMessage('Ocorreu um erro ao enviar sua inscrição. Tente novamente mais tarde.');
+        }
+    };
+    
+    if (!isOpen) return null;
+
+    return (
+        <div className="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4 transition-opacity duration-300" onClick={onClose}>
+            <div className="bg-[#1d222a] border border-[#ddb36e]/30 rounded-2xl shadow-2xl shadow-[#ddb36e]/10 w-full max-w-md p-8 relative transform transition-all duration-300 scale-95" onClick={(e) => e.stopPropagation()}>
+                <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <XIcon />
+                </button>
+                <h2 className="text-2xl font-bold text-[#e0cdad] mb-2">Entre para a Lista de Espera</h2>
+                <p className="text-[#e0cdad]/80 mb-6">Seja o primeiro a saber quando as novas vagas abrirem.</p>
+
+                {status !== 'success' && (
+                    <form onSubmit={handleSubmit} noValidate>
+                        <div className="mb-4">
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">Seu melhor e-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full px-4 py-3 bg-[#1a1e23] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#ddb36e]"
+                                placeholder="seu.email@exemplo.com"
+                                required
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            disabled={status === 'loading'}
+                            className="w-full bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-6 rounded-lg hover:bg-[#e0cdad] transition-all duration-300 disabled:bg-gray-500 disabled:cursor-not-allowed"
+                        >
+                            {status === 'loading' ? 'Enviando...' : 'QUERO SER AVISADO'}
+                        </button>
+                    </form>
+                )}
+
+                {message && (
+                    <div className={`mt-4 text-center p-3 rounded-lg ${status === 'success' ? 'bg-green-900/50 text-green-300' : 'bg-red-900/50 text-red-300'}`}>
+                        {message}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+};
+
 
 export default function Metodo() {
   const [openFaq, setOpenFaq] = React.useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [db, setDb] = useState(null);
+
+  useEffect(() => {
+    try {
+        const firebaseConfig = {
+            apiKey: "AIzaSyBZhCUh07Ujkm-CQ7dY4yT6X3GlTNOiFrQ",
+            authDomain: "rafabarleze-leads.firebaseapp.com",
+            projectId: "rafabarleze-leads",
+            storageBucket: "rafabarleze-leads.appspot.com",
+            messagingSenderId: "219511341290",
+            appId: "1:219511341290:web:1026f05a072e752cc1d793",
+            measurementId: "G-RBL7BDQP8B"
+        };
+        const app = initializeApp(firebaseConfig);
+        setDb(getFirestore(app));
+    } catch (e) {
+        console.error("Erro ao inicializar o Firebase. Verifique suas configurações.", e);
+    }
+  }, []);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
   };
-
   
   const clubs = [
-    { 
-      name: "Grêmio FBPA", 
-      logo: (
-        <img
-            src={gremio}
-            alt="Gremio" 
-            className="h-14 w-auto mb-2 md:mb-0 md:mr-2"
-        />
-      )
-    },
-    { 
-      name: "Athletico Paranaense", 
-      logo: (
-        <img
-            src={athletico}
-            alt="Athletico" 
-            className="h-14 w-auto mb-2 md:mb-0 md:mr-2"
-        />
-      )
-    },
-    { 
-      name: "SC Internacional", 
-      logo: (
-        <img
-            src={inter}
-            alt="Inter" 
-            className="h-auto w-14 mb-2 md:mb-0 md:mr-2"
-        />
-      )
-    },
-     { 
-      name: "Barça Sports Science Week", 
-      logo: (
-        <img
-            src={barcelona}
-            alt="Barcelona" 
-            className="h-auto w-14 mb-2 md:mb-0 md:mr-2"
-        />
-      )
-    },
+    { name: "Grêmio FBPA", logo: <img src={gremio} alt="Gremio" className="h-14 w-auto mb-2 md:mb-0 md:mr-2" /> },
+    { name: "Athletico Paranaense", logo: <img src={athletico} alt="Athletico" className="h-14 w-auto mb-2 md:mb-0 md:mr-2" /> },
+    { name: "SC Internacional", logo: <img src={inter} alt="Inter" className="h-auto w-14 mb-2 md:mb-0 md:mr-2" /> },
+    { name: "Barça Sports Science Week", logo: <img src={barcelona} alt="Barcelona" className="h-auto w-14 mb-2 md:mb-0 md:mr-2" /> },
   ];
 
   const faqData = [
-    {
-      question: "Para quem é o Método RB?",
-      answer: "O Método RB é para profissionais e estudantes de saúde e performance (educadores físicos, nutricionistas, fisioterapeutas), atletas que buscam otimizar seus resultados e qualquer pessoa que queira aplicar a ciência da alta performance em sua carreira e vida."
-    },
-    {
-      question: "Como funcionam as aulas?",
-      answer: "Serão aulas gravadas onde o Rafa vai passar todo o conhecimento necessário pra te levar pro próximo nível."
-    },
-    {
-      question: "Por quanto tempo terei acesso?",
-      answer: "Você terá acesso vitalício a todo o conteúdo do Método, incluindo o material de apoio, além de acesso por 1 ano à comunidade exclusiva."
-    },
-    // {
-    //   question: "E se eu não puder participar de uma aula ao vivo?",
-    //   answer: "Não se preocupe! Todas as aulas são gravadas e ficam disponíveis na plataforma para você assistir no seu tempo. Você também poderá tirar suas dúvidas na nossa comunidade exclusiva."
-    // },
+    { question: "Para quem é o Método RB?", answer: "O Método RB é para profissionais e estudantes de saúde e performance (educadores físicos, nutricionistas, fisioterapeutas), atletas que buscam otimizar seus resultados e qualquer pessoa que queira aplicar a ciência da alta performance em sua carreira e vida." },
+    { question: "Como funcionam as aulas?", answer: "Serão aulas gravadas onde o Rafa vai passar todo o conhecimento necessário pra te levar pro próximo nível." },
+    { question: "Por quanto tempo terei acesso?", answer: "Você terá acesso vitalício a todo o conteúdo do Método, incluindo o material de apoio, além de acesso por 1 ano à comunidade exclusiva." },
   ];
 
   const testimonials = [
-    {
-      quote: "O Método RB é um divisor de águas. A profundidade científica combinada com a aplicação prática transformou a maneira como eu programo o treinamento dos meus atletas.",
-      name: "Carlos Almeida",
-      title: "Preparador Físico"
-    },
-    {
-      quote: "Finalmente um método que integra nutrição e fisiologia de forma clara e objetiva. O Rafa tem uma capacidade única de traduzir o complexo em ações simples e eficazes.",
-      name: "Juliana Costa",
-      title: "Nutricionista Esportiva"
-    },
-    {
-      quote: "Participei do Método RB e o acesso à comunidade e aos convidados foi surreal. O networking e a troca de experiências valeram o investimento por si só.",
-      name: "Pedro Martins",
-      title: "Atleta Profissional"
-    }
+    { quote: "O Método RB é um divisor de águas. A profundidade científica combinada com a aplicação prática transformou a maneira como eu programo o treinamento dos meus atletas.", name: "Carlos Almeida", title: "Preparador Físico" },
+    { quote: "Finalmente um método que integra nutrição e fisiologia de forma clara e objetiva. O Rafa tem uma capacidade única de traduzir o complexo em ações simples e eficazes.", name: "Juliana Costa", title: "Nutricionista Esportiva" },
+    { quote: "Participei do Método RB e o acesso à comunidade e aos convidados foi surreal. O networking e a troca de experiências valeram o investimento por si só.", name: "Pedro Martins", title: "Atleta Profissional" }
   ];
 
   const phases = [
@@ -126,7 +198,6 @@ export default function Metodo() {
 
   return (
     <>
-      {/* This style block imports and applies the 'Inter' font family to the entire page. */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
         body {
@@ -134,26 +205,13 @@ export default function Metodo() {
         }
       `}</style>
       <div className="bg-[#1a1e23] text-[#e0cdad] font-normal antialiased">
-        {/* Header */}
-        {/* <header className="fixed top-0 left-0 right-0 z-50 bg-[#1a1e23]/80 backdrop-blur-sm">
-          <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-            <Logo />
-            <a href="#pricing" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-2 px-6 rounded-lg hover:bg-[#e0cdad] transition-colors duration-300">
-              INSCREVA-SE
-            </a>
-          </div>
-        </header> */}
         <Header />
 
         {/* Hero Section */}
         <section
           className="relative pt-24 md:pt-32 pb-16 md:pb-24 bg-cover bg-center"
-          // style={{ backgroundImage: `url(${rafabg})` }}
         >
           <div className="container mx-auto px-6 text-center">
-            {/* <h1 className="text-4xl md:text-6xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-r from-[#e0cdad] to-[#ddb36e]">
-              Método RB: A Ciência da Alta Performance
-            </h1> */}
             <img
                 src={metodo}
                 alt="Método RB" 
@@ -163,10 +221,21 @@ export default function Metodo() {
               Acesse o método validado nos bastidores da elite do esporte e transforme sua carreira com as mesmas ferramentas usadas para quebrar recordes nos maiores clubes do Brasil.
             </p>
             <div className="mt-8">
-              <a href="#investment" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
-                QUERO TRANSFORMAR MINHA CARREIRA
-              </a>
-              <p className="mt-6 text-sm text-[#e0cdad]/60">Vagas limitadas. Inscrições abertas!</p>
+            {VAGAS_ABERTAS ? (
+                <>
+                    <a href="#investment" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
+                        QUERO TRANSFORMAR MINHA CARREIRA
+                    </a>
+                    <p className="mt-6 text-sm text-[#e0cdad]/60">Vagas limitadas. Inscrições abertas!</p>
+                </>
+            ) : (
+                <>
+                    <button onClick={openModal} className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
+                        ENTRAR PARA A LISTA DE ESPERA
+                    </button>
+                    <p className="mt-6 text-sm text-[#e0cdad]/60">As vagas estão encerradas no momento.</p>
+                </>
+            )}
             </div>
           </div>
         </section>
@@ -251,67 +320,62 @@ export default function Metodo() {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        {/* <section className="py-16 md:py-24 bg-[#1d222a]">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-black text-[#ddb36e]">O Que Dizem os Profissionais</h2>
-              <p className="mt-4 text-lg max-w-3xl mx-auto text-[#e0cdad]/80">
-                Resultados de quem já aplicou o método.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial, index) => (
-                <div key={index} className="bg-[#3c3c3c] p-8 rounded-lg border border-[#ddb36e]/20">
-                  <p className="text-[#e0cdad]">"{testimonial.quote}"</p>
-                  <div className="mt-4">
-                    <p className="font-bold text-[#ddb36e]">{testimonial.name}</p>
-                    <p className="text-sm text-[#e0cdad]/70">{testimonial.title}</p>
-                  </div>
+        {/* Pricing / CTA Section */}
+        {VAGAS_ABERTAS ? (
+            <section id="investment" className="py-16 md:py-24">
+                <div className="container mx-auto px-6">
+                    <div className="max-w-2xl mx-auto bg-[#1d222a] rounded-lg p-8 md:p-12 border-2 border-[#ddb36e]">
+                    <h2 className="text-3xl font-black text-center text-[#ddb36e]">Acesso Imediato à Elite da Performance</h2>
+                    <ul className="mt-8 space-y-4">
+                        <li className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
+                        <span className="text-[#e0cdad]/90">12 semanas para mudar o jogo</span>
+                        </li>
+                        <li className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
+                        <span className="text-[#e0cdad]/90">Aulas semanais com o Rafa Barleze e convidados</span>
+                        </li>
+                        <li className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
+                        <span className="text-[#e0cdad]/90">Acesso por 1 ano à comunidade interativa exclusiva</span>
+                        </li>
+                        <li className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
+                        <span className="text-[#e0cdad]/90">Acesso por 1 ano às aulas, o acesso aos materiais de apoio é vitalício</span>
+                        </li>
+                        <li className="flex items-start">
+                        <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
+                        <span className="text-[#e0cdad]/90">Protocolos e ferramentas práticas para aplicação imediata</span>
+                        </li>
+                    </ul>
+                    <div className="mt-8 text-center">
+                        <p className="text-lg text-[#e0cdad]/80">Investimento</p>
+                        <p className="text-5xl font-bold my-2 text-transparent bg-clip-text bg-gradient-to-r from-[#e0cdad] to-[#ddb36e]">12x R$ 199,70</p>
+                        <p className="text-[#e0cdad]/80">ou R$ 1.997,00 à vista</p>
+                        <a href="https://app.rafabarleze.com.br/" className="mt-8 block w-full bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-10 rounded-lg text-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20">
+                        GARANTIR MINHA VAGA AGORA
+                        </a>
+                    </div>
+                    </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section> */}
-
-        {/* Pricing Section */}
-        <section id="investment" className="py-16 md:py-24">
-          <div className="container mx-auto px-6">
-            <div className="max-w-2xl mx-auto bg-[#1d222a] rounded-lg p-8 md:p-12 border-2 border-[#ddb36e]">
-              <h2 className="text-3xl font-black text-center text-[#ddb36e]">Acesso Imediato à Elite da Performance</h2>
-              <ul className="mt-8 space-y-4">
-                <li className="flex items-start">
-                  <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">12 semanas para mudar o jogo</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Aulas semanais com o Rafa Barleze e convidados</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Acesso por 1 ano à comunidade interativa exclusiva</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Acesso por 1 ano às aulas, o acesso aos materiais de apoio é vitalício</span>
-                </li>
-                <li className="flex items-start">
-                  <CheckCircleIcon className="h-6 w-6 text-[#ddb36e] mr-3 flex-shrink-0" />
-                  <span className="text-[#e0cdad]/90">Protocolos e ferramentas práticas para aplicação imediata</span>
-                </li>
-              </ul>
-              <div className="mt-8 text-center">
-                <p className="text-lg text-[#e0cdad]/80">Investimento</p>
-                <p className="text-5xl font-bold my-2 text-transparent bg-clip-text bg-gradient-to-r from-[#e0cdad] to-[#ddb36e]">12x R$ 199,70</p>
-                <p className="text-[#e0cdad]/80">ou R$ 1.997,00 à vista</p>
-                <a href="https://app.rafabarleze.com.br/" className="mt-8 block w-full bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-10 rounded-lg text-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20">
-                  GARANTIR MINHA VAGA AGORA
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+            </section>
+        ) : (
+            <section id="investment" className="py-16 md:py-24">
+                <div className="container mx-auto px-6 text-center">
+                    <div className="max-w-2xl mx-auto">
+                        <h2 className="text-3xl md:text-4xl font-black text-[#ddb36e]">As Vagas Estão Encerradas no Momento</h2>
+                        <p className="mt-4 text-lg max-w-3xl mx-auto text-[#e0cdad]/80">
+                            Deixe seu e-mail na lista de espera para ser o primeiro a ser notificado quando abrirmos a próxima turma do Método RB.
+                        </p>
+                        <div className="mt-8">
+                            <button onClick={openModal} className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
+                                ENTRAR PARA A LISTA DE ESPERA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        )}
         
         {/* FAQ Section */}
         <section className="py-16 md:py-24">
@@ -339,6 +403,7 @@ export default function Metodo() {
         </section>
         <Footer />
       </div>
+      <WaitlistModal isOpen={isModalOpen} onClose={closeModal} db={db} />
     </>
   );
 }
