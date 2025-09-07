@@ -163,7 +163,7 @@ export default function Metodo() {
               Acesse o método validado nos bastidores da elite do esporte e transforme sua carreira com as mesmas ferramentas usadas para quebrar recordes nos maiores clubes do Brasil.
             </p>
             <div className="mt-8">
-              <a href="#pricing" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
+              <a href="#investment" className="bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-5 text-base sm:py-4 sm:px-10 sm:text-lg rounded-lg hover:bg-[#e0cdad] transition-colors duration-300 shadow-lg shadow-[#ddb36e]/20 inline-block whitespace-nowrap">
                 QUERO TRANSFORMAR MINHA CARREIRA
               </a>
               <p className="mt-6 text-sm text-[#e0cdad]/60">Vagas limitadas. Inscrições abertas!</p>

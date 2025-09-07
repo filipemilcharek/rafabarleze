@@ -273,14 +273,15 @@ export default function App() {
           <div className="container mx-auto max-w-3xl text-center">
             <h3 className="text-4xl md:text-5xl font-bold mb-4">Seu Investimento Para Entrar na Elite</h3>
             {/* CORREÇÃO 2: Alterada a margem de 'my-8' para 'mt-8 mb-12' para criar mais espaço abaixo */}
-            <p className="text-5xl font-black mt-8 mb-12 text-[#ddb36e]">R$ 89,90</p>
+            <p className="text-5xl font-black mt-8 text-[#ddb36e] mb-4">R$ 199,90</p>
+            <p className="text-lg font-semibold mb-12">ou em 12x de R$ 20,67</p>
             <div className="bg-[#1a1e23] border border-[#3c3c3c] rounded-lg p-8 max-w-md mx-auto text-left space-y-4">
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> <strong>5 aulas</strong>&nbsp;em vídeo, diretas ao ponto.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> Acesso&nbsp;<strong>vitalício</strong>&nbsp;ao conteúdo.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> <strong>Certificado</strong>&nbsp;de conclusão.</p>
                 <p className="flex items-center text-lg"><CheckCircle2 className="w-6 h-6 mr-3 text-[#ddb36e]" /> Estratégias&nbsp;<strong>validadas em campo</strong>.</p>
             </div>
-            <a href="#buy-link" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-12 rounded-md text-xl hover:bg-[#e0cdad] transition-all transform hover:scale-105 mt-10">
+            <a href="https://pay.kiwify.com.br/RdatdUx" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-4 px-12 rounded-md text-xl hover:bg-[#e0cdad] transition-all transform hover:scale-105 mt-10">
               QUERO TRANSFORMAR MINHA CARREIRA
             </a>
             <p className="mt-6 text-sm text-[#e0cdad]/50">Garantia incondicional de 7 dias.</p>

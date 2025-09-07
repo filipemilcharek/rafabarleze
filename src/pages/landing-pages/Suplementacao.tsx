@@ -180,7 +180,7 @@ const ModuleAccordion = ({ module }) => {
 
 
 export default function Suplementacao() {
-  const ctaLink = "https://app.rafabarleze.com.br/";
+  const ctaLink = "https://pay.kiwify.com.br/ORckiuo";
 
   return (
     <div className="bg-gray-900 text-white font-sans">
@@ -329,8 +329,8 @@ export default function Suplementacao() {
 
             <div className="bg-gray-800 rounded-lg p-8 md:p-12 shadow-2xl border border-amber-500/30">
                 <p className="text-gray-300 text-lg mb-2">Investimento</p>
-                <p className="text-5xl md:text-6xl font-extrabold text-white mb-2">R$ 497</p>
-                <p className="text-amber-400 text-lg font-semibold mb-8">ou em 12x de R$ 49,50</p>
+                <p className="text-5xl md:text-6xl font-extrabold text-white mb-2">R$ 799</p>
+                <p className="text-amber-400 text-lg font-semibold mb-8">ou em 12x de R$ 82,64</p>
                 <a
                     href={ctaLink}
                     target="_blank"
