@@ -29,6 +29,14 @@ const Index = () => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  
+const BookOpen = ({ className }) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+    </svg>
+);
+
   const baseURL = 'https://app.rafabarleze.com.br'
 
   const redirectToCreateAccount = () => {
@@ -383,6 +391,59 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      
+        {/* --- INÍCIO DA NOVA SEÇÃO DE PRODUTOS --- */}
+        <section id="outros-produtos" className="py-20 px-4">
+          <div className="container mx-auto max-w-5xl text-center">
+            <h3 className="text-4xl font-bold mb-16">Conheça Nossas Outras Soluções</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              
+              {/* Produto 1: Curso Papel do Nutri (Página Atual) */}
+              <div className="bg-[#1d222a] border border-[#3c3c3c] p-8 rounded-lg text-left flex flex-col">
+                <BookOpen className="w-10 h-10 text-[#ddb36e] mb-4" />
+                <h4 className="text-2xl font-bold text-[#e0cdad] mb-3">Curso: O Papel do Nutricionista</h4>
+                <p className="text-[#e0cdad]/70 mb-6 flex-grow">Aprenda as intervenções estratégicas que separam os nutricionistas comuns dos protagonistas na elite do esporte.</p>
+                <a href="/papel-do-nutri" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-6 rounded-md text-center hover:bg-[#e0cdad] transition-all">
+                  Saiba Mais
+                </a>
+              </div>
+
+              {/* Produto 2: Curso Suplementação */}
+              <div className="bg-[#1d222a] border border-[#3c3c3c] p-8 rounded-lg text-left flex flex-col">
+                <BookOpen className="w-10 h-10 text-[#ddb36e] mb-4" />
+                <h4 className="text-2xl font-bold text-[#e0cdad] mb-3">Curso: Suplementação na Prática</h4>
+                <p className="text-[#e0cdad]/70 mb-6 flex-grow">Domine a ciência por trás da suplementação para ganho de massa magra e performance, com protocolos baseados em evidências.</p>
+                <a href="/curso-suplementacao" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-6 rounded-md text-center hover:bg-[#e0cdad] transition-all">
+                  Saiba Mais
+                </a>
+              </div>
+
+              {/* Produto 3: Ebook Checklist */}
+              <div className="bg-[#1d222a] border border-[#3c3c3c] p-8 rounded-lg text-left flex flex-col">
+                <BookOpen className="w-10 h-10 text-[#ddb36e] mb-4" />
+                <h4 className="text-2xl font-bold text-[#e0cdad] mb-3">Ebook: Checklist da Performance</h4>
+                <p className="text-[#e0cdad]/70 mb-6 flex-grow">Um guia prático com os pilares essenciais de saúde, nutrição e sono para otimizar sua rotina e resultados.</p>
+                <a href="/ebook-checklist" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-6 rounded-md text-center hover:bg-[#e0cdad] transition-all">
+                  Saiba Mais
+                </a>
+              </div>
+
+              {/* Produto 4: Ebook Corrida */}
+              <div className="bg-[#1d222a] border border-[#3c3c3c] p-8 rounded-lg text-left flex flex-col">
+                <BookOpen className="w-10 h-10 text-[#ddb36e] mb-4" />
+                <h4 className="text-2xl font-bold text-[#e0cdad] mb-3">Ebook: 0 aos 5km em 4 Semanas</h4>
+                <p className="text-[#e0cdad]/70 mb-6 flex-grow">O plano de treino e nutrição definitivo para você sair do zero e completar sua primeira corrida de 5km.</p>
+                <a href="/ebook-corrida" className="inline-block bg-[#ddb36e] text-[#1a1e23] font-bold py-3 px-6 rounded-md text-center hover:bg-[#e0cdad] transition-all">
+                  Saiba Mais
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </section>
+        {/* --- FIM DA NOVA SEÇÃO DE PRODUTOS --- */}
+
 
       {/* Final CTA Section */}
       <section className="py-20 px-6">
