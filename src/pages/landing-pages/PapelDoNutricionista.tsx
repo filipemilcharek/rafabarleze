@@ -505,7 +505,7 @@ export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isAuthReady, setIsAuthReady] = useState(false);
-  const ctaLink = "https://pay.kiwify.com.br/RdatdUx"; // Link de checkout deste curso
+  const ctaLink = "https://pay.hotmart.com/P103725217Y"; // Link de checkout deste curso
 
   useEffect(() => {
     const link = document.createElement('link');
@@ -562,7 +562,7 @@ export default function App() {
       console.log("Lead salvo com sucesso!");
       
       // Redireciona para o checkout
-      window.location.href = ctaLink;
+      window.location.href = `https://pay.hotmart.com/P103725217Y?email=${encodeURIComponent(email)}`;
 
     } catch (error) {
       console.error("Erro ao salvar lead no Firestore: ", error);
