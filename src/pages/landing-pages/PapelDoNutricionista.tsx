@@ -508,6 +508,16 @@ export default function App() {
   const ctaLink = "https://pay.hotmart.com/P103725217Y"; // Link de checkout deste curso
 
   useEffect(() => {
+    // Facebook Pixel: ViewContent
+    if (window.fbq) {
+      window.fbq('track', 'ViewContent', {
+        content_name: 'Papel do Nutricionista na Alta Performance',
+        content_category: 'Curso',
+        content_ids: ['papel-nutri'],
+        content_type: 'product'
+      });
+    }
+
     const link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap';
@@ -559,7 +569,15 @@ export default function App() {
         timestamp: new Date()
       });
       
-      console.log("Lead salvo com sucesso!");
+      console.log("Lead saved successfully!");
+      
+      // Facebook Pixel: Lead
+      if (window.fbq) {
+        window.fbq('track', 'Lead', {
+          content_name: 'Curso Papel do Nutri',
+          status: 'success'
+        });
+      }
       
       // Redireciona para o checkout
       window.location.href = `https://pay.hotmart.com/P103725217Y?email=${encodeURIComponent(email)}`;

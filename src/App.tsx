@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import FacebookPixel from "./components/FacebookPixel";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LinkTree from "./pages/LinkTree";
@@ -13,6 +14,7 @@ import EbookChecklist from "./pages/landing-pages/EbookChecklist";
 import Suplementacao from "./pages/landing-pages/Suplementacao";
 import Mentoria from "./pages/landing-pages/Mentoria";
 import Palestras from "./pages/landing-pages/Palestras";
+import BemVindo from "./pages/BemVindo";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +24,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <FacebookPixel />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="*" element={<NotFound />} />
@@ -32,7 +35,8 @@ const App = () => (
           <Route path="/ebook-checklist" element={<EbookChecklist />} />
           <Route path="/curso-suplementacao" element={<Suplementacao />} />
           <Route path="/mentoria" element={<Mentoria />} />
-          <Route path="/palestras" element={<Palestras />} /> 
+          <Route path="/palestras" element={<Palestras />} />
+          <Route path="/bem-vindo" element={<BemVindo />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
